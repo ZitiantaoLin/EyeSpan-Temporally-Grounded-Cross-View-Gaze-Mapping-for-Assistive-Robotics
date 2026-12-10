@@ -1,0 +1,22 @@
+# third-party code and weights (download separately, see README)
+third_party/*
+!third_party/.gitkeep
+checkpoints/*
+!checkpoints/.gitkeep
+.torch_cache/
+
+# runtime outputs
+recordings/
+recordings_control/
+*.mp4
+
+# python / env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store

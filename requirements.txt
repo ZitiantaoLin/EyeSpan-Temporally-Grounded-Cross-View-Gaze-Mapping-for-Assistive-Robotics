@@ -1,0 +1,10 @@
+# Install PyTorch matching your CUDA version first: https://pytorch.org/get-started/locally/
+torch
+torchvision
+numpy
+opencv-python
+matplotlib
+imageio
+imageio-ffmpeg
+pyrealsense2
+tobiiglassesctrl
