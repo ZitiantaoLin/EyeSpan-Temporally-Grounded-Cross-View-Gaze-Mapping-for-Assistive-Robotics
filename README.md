@@ -1,6 +1,8 @@
 # EyeSpan: Temporally-Grounded Cross-View Gaze Mapping for Assistive Robotics
 
-Real-time system code for **EyeSpan**, which maps a user's gaze from a head-mounted eye tracker (egocentric view) onto a fixed external camera (exocentric view) and detects gaze fixations on objects, for assistive robotic manipulation.
+![EyeSpan pipeline](assets/pipeline_overview.png)
+
+Real-time system code for **EyeSpan**, which maps a user's gaze from a head-mounted eye tracker (egocentric view) onto an external camera (exocentric view) and detects gaze fixations on objects, for assistive robotic manipulation.
 
 This repository contains the two systems used in the user study:
 
@@ -12,6 +14,12 @@ This repository contains the two systems used in the user study:
 Both scripts share the same fixation (dwell) detection, web interface and display settings.
 
 > The offline evaluation code (EgoExo4D ablations) will be released in a later update.
+
+## Qualitative example
+
+![Qualitative results](assets/qualitative.png)
+
+From left to right: ego view with the gaze point; geometric stream (ZeroCo); semantic stream (DINOv2); fused estimate; fused estimate after temporal grounding. The crosshair marks the predicted exo-view location.
 
 ## Hardware
 
