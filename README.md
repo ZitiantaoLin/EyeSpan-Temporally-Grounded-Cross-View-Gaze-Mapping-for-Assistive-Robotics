@@ -2,7 +2,6 @@
 
 <img width="2400" height="811" alt="0385aa08-9b0a-49d0-953d-280c02d926bb" src="https://github.com/user-attachments/assets/24fcf80e-8421-491a-8e64-68a3cd8c0f6c" />
 
-
 Real-time system code for **EyeSpan**, which maps a user's gaze from a head-mounted eye tracker (egocentric view) onto an external camera (exocentric view) and detects gaze fixations on objects, for assistive robotic manipulation.
 
 This repository contains the two systems used in the user study:
@@ -12,14 +11,11 @@ This repository contains the two systems used in the user study:
 | `Livewebsite.py` | EyeSpan | Full system: semantic–geometric fusion plus the temporal mechanisms (EMA smoothing, Gaussian spatial prior, saccade-triggered reset, lazy recalibration of the matching radius). |
 | `controlgroup.py` | Control | Same backbone and fusion, run frame by frame: no EMA, no spatial prior, no saccade reset, and the matching radius is re-selected every frame. |
 
-Both scripts share the same fixation (dwell) detection, web interface and display settings.
-
-> The offline evaluation code (EgoExo4D ablations) will be released in a later update.
+> Method-level code for the offline ablations (Section 4 of the paper) is in [`offline_eval/`](offline_eval/).
 
 ## Qualitative example
 
 <img width="2400" height="968" alt="c6f6eaf0-4326-41e8-b881-9454606c07d2" src="https://github.com/user-attachments/assets/67c6d925-d496-4f56-a7ca-fb8fa51759d1" />
-
 
 From left to right: ego view with the gaze point; geometric stream (ZeroCo); semantic stream (DINOv2); fused estimate; fused estimate after temporal grounding. The crosshair marks the predicted exo-view location.
 
@@ -56,6 +52,8 @@ EyeSpan-Temporally-Grounded-Cross-View-Gaze-Mapping-for-Assistive-Robotics/
 ├── Livewebsite.py
 ├── controlgroup.py
 ├── requirements.txt
+├── LICENSE
+├── offline_eval/              # offline ablation code (see its README)
 ├── third_party/ZeroCo/        # step 2
 └── checkpoints/
     └── CroCo_V2_ViTLarge_BaseDecoder.pth   # step 3
@@ -105,9 +103,11 @@ Recordings and snapshots are saved to `recordings/` (EyeSpan) or `recordings_con
 | Lazy recalibration | every 30 frames, k ∈ {1, 2, 3} |
 | Dwell | 3.0 s, radius 22 px, ≥ 4 samples, 70 px reset, 1.5 s cooldown |
 
-## Acknowledgements
+## License
 
-This code builds on [ZeroCo](https://github.com/cvlab-kaist/ZeroCo) (MIT License), [CroCo](https://github.com/naver/croco) (CC BY-NC-SA 4.0) and [DINOv2](https://github.com/facebookresearch/dinov2). Please follow their licenses; the CroCo model code and weights are for non-commercial use only.
+The code in this repository is released under the [MIT License](LICENSE).
+
+It builds on [ZeroCo](https://github.com/cvlab-kaist/ZeroCo) (MIT License), [CroCo](https://github.com/naver/croco) (CC BY-NC-SA 4.0) and [DINOv2](https://github.com/facebookresearch/dinov2). The CroCo model code and pretrained weights are licensed for non-commercial use only; please comply with their licenses when using this code.
 
 ## Citation
 
